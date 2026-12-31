@@ -1,0 +1,483 @@
+:root {
+  --bg-obsidian: #141821;
+  --bg-slate: #1c2230;
+  --surface: #1b202c;
+  --surface-elevated: #222938;
+  --amber: #d4a36a;
+  --amber-soft: rgba(212, 163, 106, 0.16);
+  --border: rgba(212, 163, 106, 0.22);
+  --border-muted: rgba(168, 179, 199, 0.16);
+  --text-main: #e8ecf4;
+  --text-muted: #9aa6bc;
+  --unlocked-bg: rgba(122, 168, 146, 0.16);
+  --unlocked-text: #9fd1b8;
+  --shadow: 0 24px 60px rgba(5, 8, 14, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(212, 163, 106, 0.08), transparent 42%),
+    radial-gradient(circle at 82% 85%, rgba(72, 96, 138, 0.16), transparent 48%),
+    linear-gradient(160deg, var(--bg-obsidian) 0%, var(--bg-slate) 100%);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(232, 236, 244, 0.06) 1px, transparent 0);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+  z-index: 0;
+}
+
+.sky-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.stars-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #eef2f8;
+  opacity: 0.35;
+  animation: starTwinkle var(--dur, 4.5s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.18; transform: scale(0.85); }
+  50% { opacity: 0.9; transform: scale(1.2); }
+}
+
+.moons-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.sky-moon {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(0, 0) scale(0.9);
+  transition: opacity 1.6s ease, transform 6.5s ease;
+}
+
+.sky-moon.visible {
+  opacity: var(--moon-opacity, 0.72);
+  transform: translate(var(--dx, 18px), var(--dy, -12px)) scale(1);
+}
+
+.sky-moon.phase-full {
+  background: radial-gradient(circle at 36% 32%, #fff3d6 0%, #e5b878 55%, rgba(168, 118, 62, 0.22) 76%, transparent 100%);
+  box-shadow: 0 0 36px rgba(229, 184, 120, 0.24);
+}
+
+.sky-moon.phase-dusk {
+  background: radial-gradient(circle at 40% 35%, #f8dcd6 0%, #c98d96 58%, rgba(120, 76, 98, 0.18) 78%, transparent 100%);
+  box-shadow: 0 0 34px rgba(201, 141, 150, 0.2);
+}
+
+.sky-moon.phase-amber {
+  background: radial-gradient(circle at 35% 40%, #ffbe73 0%, #d46d3b 60%, rgba(120, 44, 24, 0.2) 80%, transparent 100%);
+  box-shadow: 0 0 38px rgba(212, 109, 59, 0.24);
+}
+
+.sky-moon.phase-silver {
+  background: radial-gradient(circle at 35% 32%, #f4f8ff 0%, #9fb3cf 58%, rgba(62, 82, 114, 0.18) 78%, transparent 100%);
+  box-shadow: 0 0 32px rgba(159, 179, 207, 0.2);
+}
+
+.sky-moon.phase-crescent {
+  background: transparent;
+  box-shadow: inset -14px 3px 0 2px #f2d5a7, 0 0 24px rgba(242, 213, 167, 0.18);
+}
+
+.sky-moon.phase-quarter {
+  background: linear-gradient(90deg, #ebd0a3 0%, #d4a36a 49%, rgba(20, 24, 33, 0.92) 51%, rgba(20, 24, 33, 0.96) 100%);
+  box-shadow: 0 0 26px rgba(212, 163, 106, 0.18);
+}
+
+.screen {
+  display: none;
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding: 2rem 1.25rem;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: fadeUp 0.45s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Front Wish Card */
+.vault-card {
+  width: 100%;
+  max-width: 560px;
+  background: rgba(27, 32, 44, 0.92);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 3rem 2.25rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.seal-badge {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--amber-soft);
+  color: var(--amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 0.45rem;
+}
+
+.hero-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.3rem, 5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.hero-title span {
+  color: var(--amber);
+}
+
+.rule {
+  width: 72px;
+  height: 1px;
+  margin: 1.25rem auto;
+  background: linear-gradient(90deg, transparent, var(--amber), transparent);
+}
+
+.hero-message {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 2.1rem;
+}
+
+.primary-btn {
+  background: var(--amber);
+  color: #141821;
+  border: none;
+  border-radius: 999px;
+  padding: 0.9rem 2.25rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+/* Vault Screen */
+#vault-screen.active {
+  justify-content: flex-start;
+  padding-top: 3rem;
+}
+
+.vault-header {
+  text-align: center;
+  max-width: 580px;
+  margin-bottom: 2.2rem;
+}
+
+.vault-header h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.1rem, 4.8vw, 2.9rem);
+  cursor: pointer;
+  user-select: none;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  margin: 0.4rem 0 0.85rem;
+}
+
+.text-btn {
+  background: none;
+  border: none;
+  color: var(--amber);
+  font-size: 0.88rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.letters-grid {
+  width: 100%;
+  max-width: 1020px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.4rem;
+}
+
+.dossier-card {
+  position: relative;
+  background: rgba(27, 32, 44, 0.92);
+  border: 1px solid var(--border-muted);
+  border-radius: 14px;
+  padding: 1.5rem 1.25rem;
+  text-align: left;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.dossier-card.unlocked:hover {
+  transform: translateY(-4px);
+  border-color: var(--amber);
+  background: var(--surface-elevated);
+}
+
+.dossier-card.locked {
+  opacity: 0.78;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.card-month {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  margin-bottom: 0.65rem;
+}
+
+.card-status {
+  display: inline-block;
+  font-size: 0.76rem;
+  padding: 0.26rem 0.7rem;
+  border-radius: 999px;
+}
+
+.unlocked .card-status {
+  background: var(--unlocked-bg);
+  color: var(--unlocked-text);
+}
+
+.locked .card-status {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.vault-footer {
+  margin-top: auto;
+  padding-bottom: 1rem;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 11, 17, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+  z-index: 100;
+  overflow-y: auto;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.letter-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  margin: auto;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 2.25rem 1.9rem 2rem;
+  box-shadow: var(--shadow);
+}
+
+.close-btn {
+  position: sticky;
+  float: right;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-muted);
+  background: var(--surface);
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.modal-month {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.modal-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.95rem;
+  margin-top: 0.25rem;
+}
+
+.rule-sm {
+  width: 48px;
+  height: 1px;
+  background: var(--border);
+  margin: 0.9rem 0 1.2rem;
+}
+
+.modal-body {
+  font-size: 0.96rem;
+  line-height: 1.82;
+  color: var(--text-main);
+  white-space: pre-line;
+  margin-bottom: 1.35rem;
+}
+
+.note-box {
+  background: var(--surface);
+  border-left: 2px solid var(--amber);
+  padding: 0.8rem 1rem;
+  border-radius: 0 10px 10px 0;
+}
+
+.note-label {
+  display: block;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 0.25rem;
+}
+
+.note-text {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(18px);
+  background: var(--surface-elevated);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 200;
+  text-align: center;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 600px) {
+  .vault-card,
+  .letter-sheet {
+    padding: 1.75rem 1.25rem;
+  }
+}
+/* Real Photographic Moon Style */
+.sky-moon {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 16px rgba(229, 184, 120, 0.25));
+  transform: translate(0, 0) scale(0.9);
+  transition: opacity 1.8s ease, transform 6s ease;
+}
+
+/* Jab asset images na hon to realistic complex multi-layered real lunar texture simulation: */
+.sky-moon.phase-full {
+  background: 
+    radial-gradient(circle at 35% 30%, rgba(255, 248, 225, 0.95) 0%, rgba(240, 215, 175, 0.85) 30%, rgba(195, 160, 115, 0.7) 60%, rgba(140, 105, 65, 0.5) 100%),
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><filter id="crater"><feTurbulence type="fractalNoise" baseFrequency="0.4" numOctaves="4" result="noise"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.35 0"/></filter><circle cx="50" cy="50" r="48" filter="url(%23crater)"/><circle cx="35" cy="45" r="14" fill="%23000" opacity="0.15"/><circle cx="58" cy="40" r="11" fill="%23000" opacity="0.12"/><circle cx="50" cy="65" r="16" fill="%23000" opacity="0.14"/><circle cx="28" cy="58" r="8" fill="%23000" opacity="0.1"/></svg>');
+}
+
+/* Thin Crescent Phase with real lunar curvature */
+.sky-moon.phase-crescent {
+  background: 
+    radial-gradient(circle at 30% 30%, rgba(255, 245, 220, 0.9) 0%, rgba(235, 195, 140, 0.6) 50%, transparent 80%),
+    url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><path d="M 50,2 A 48,48 0 0,1 50,98 A 40,43 0 0,0 50,2" fill="%23ffd89b" opacity="0.95"/></svg>');
+  box-shadow: 0 0 24px rgba(242, 213, 167, 0.22);
+}

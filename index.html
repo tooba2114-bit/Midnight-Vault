@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Midnight Vault — 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="sky-layer" aria-hidden="true">
+    <div id="stars-layer" class="stars-layer"></div>
+    <div id="moons-layer" class="moons-layer"></div>
+  </div>
+
+  <!-- 1. Front Wish Screen -->
+  <section id="welcome-screen" class="screen active">
+    <article class="vault-card">
+      <div class="seal-badge" aria-hidden="true">◈</div>
+      <p class="eyebrow">Sealed for 2027</p>
+      <h1 class="hero-title">Happy New Year <span>2027</span></h1>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="hero-message">
+        Wishing you a year filled with calm mornings, clear decisions, genuine wins, and the kind of peace that stays. May 2027 bring steady progress, good health, meaningful conversations, and moments that leave you genuinely proud of how far you've come.
+      </p>
+      <button id="open-vault-btn" class="primary-btn" type="button">
+        Unlock 2027
+      </button>
+    </article>
+  </section>
+
+  <!-- 2. 12-Month Vault Screen -->
+  <section id="vault-screen" class="screen">
+    <header class="vault-header">
+      <h2 id="secret-trigger" title="2027 Archive">Midnight Vault</h2>
+      <p class="subtitle">Twelve monthly notes. Each seal opens on the first of its month.</p>
+      <button id="back-to-welcome" class="text-btn" type="button">
+        ← Front Wish
+      </button>
+    </header>
+
+    <main id="letters-grid" class="letters-grid" aria-live="polite"></main>
+
+    <footer class="vault-footer">
+      <p>2027 Monthly Archive</p>
+    </footer>
+  </section>
+
+  <!-- 3. Note Modal -->
+  <div id="letter-modal" class="modal-overlay" aria-hidden="true">
+    <div class="letter-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="close-modal" class="close-btn" type="button" aria-label="Close note">✕</button>
+      <p id="modal-month" class="modal-month">January 2027</p>
+      <h3 id="modal-title" class="modal-title">Title</h3>
+      <div class="rule-sm"></div>
+      <p id="modal-body" class="modal-body"></p>
+      <div class="note-box">
+        <span class="note-label">Check-In</span>
+        <p id="modal-extra" class="note-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="letters.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
